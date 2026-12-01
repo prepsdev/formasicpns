@@ -2,13 +2,19 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
+import { shareMetadata } from "@/lib/site";
 import { getSesi, isSesiId, SESI_COOKIE } from "@/lib/tes";
 import { LuArrowLeft, LuSparkles } from "../icons";
 import TestRunner from "./test-runner";
 
+const ogTitle = "Tryout SKD CPNS 2026 Gratis Tanpa Daftar";
+const ogDescription = "Latihan soal TWK, TIU, TKP gratis, langsung dapat nilai. Langsung mulai tanpa daftar akun.";
+
 export const metadata: Metadata = {
-  title: "Tryout SKD | Formasi CASN 2026",
-  description: "Tryout SKD CPNS gratis: TWK, TIU dan TKP",
+  title: "Tryout SKD Gratis Tanpa Daftar",
+  description:
+    "Latihan Tryout SKD CPNS 2026 gratis: soal TWK, TIU dan TKP lengkap dengan nilai. Langsung mulai tanpa daftar akun.",
+  ...shareMetadata(ogTitle, ogDescription, "/tes"),
 };
 
 export default function TesPage() {

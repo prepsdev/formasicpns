@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { shareMetadata } from "@/lib/site";
 import { LuArrowLeft, LuBookOpen, LuSparkles } from "../icons";
 import MateriCollapse from "./materi-collapse";
 import PdfViewer from "./pdf-viewer-loader";
 import StartForm from "./start-form";
 
+const ogTitle = "Belajar SKD CPNS 2026: Cheatsheet TWK, TIU, TKP";
+const ogDescription = "Cheatsheet SKD CPNS 2026 gratis: ringkasan TWK, TIU, TKP sebelum tryout.";
+
 export const metadata: Metadata = {
-  title: "Belajar SKD | Formasi CASN 2026",
-  description: "Cheatsheet SKD untuk persiapan tryout SKD CPNS",
+  title: "Belajar SKD: Cheatsheet TWK, TIU, TKP",
+  description:
+    "Pelajari cheatsheet SKD CPNS 2026 (TWK, TIU, TKP) gratis sebelum mulai tryout. Ringkas, mudah dipahami, tanpa daftar.",
+  ...shareMetadata(ogTitle, ogDescription, "/belajar"),
 };
 
 export default function BelajarPage() {
