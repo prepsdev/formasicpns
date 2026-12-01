@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FORMASICPNS
 
-## Getting Started
+Next.js 16 app: CASN 2026 formasi explorer (data SSCASN BKN), SKD cheatsheet reader (`/belajar`) and SKD tryout (`/tes`). Data lives in PostgreSQL (Supabase in production).
 
-First, run the development server:
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local   # set DATABASE_URL (and NEXT_PUBLIC_GA_ID if wanted)
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Database
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Schema: `sql/postgres/schema.sql` (idempotent).
+- `pnpm db:migrate` creates the schema and copies `formasi`, `formasi_pendidikan`, `formasi_meta` and `soal` from the local MySQL `cpns` database into `DATABASE_URL`. It truncates the target tables first, including tryout sessions.
+- `sql/mysql/` holds the original MySQL scripts.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+DATABASE_URL="postgresql://postgres:<password>@db.<project-ref>.supabase.co:5432/postgres" pnpm db:migrate
+```
 
-## Learn More
+## Deploy (Vercel + Supabase)
 
-To learn more about Next.js, take a look at the following resources:
+1. Supabase: create a project, run `pnpm db:migrate` against its connection string.
+2. Vercel: import the GitHub repo, then add environment variables (Production + Preview):
+   - `DATABASE_URL`: Supabase **Transaction pooler** connection string (port 6543).
+   - `NEXT_PUBLIC_GA_ID`: GA4 Measurement ID (optional).
+3. Every push to `main` redeploys automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`DATABASE_URL` must be set before the first build, because the home page reads statistics at build time.
