@@ -24,7 +24,7 @@ DATABASE_URL="postgresql://postgres:<password>@db.<project-ref>.supabase.co:5432
 
 1. Supabase: create a project, run `pnpm db:migrate` against its connection string.
 2. Vercel: import the GitHub repo, then add environment variables (Production + Preview):
-   - `DATABASE_URL`: Supabase **Transaction pooler** connection string (port 6543). Not needed if the Supabase integration already set `POSTGRES_URL`.
+   - `DATABASE_URL`: Supabase **Transaction pooler** connection string (port 6543). Not needed if the Supabase integration already set `POSTGRES_URL` or `DATABASE_POSTGRES_URL`.
    - `NEXT_PUBLIC_GA_ID`: GA4 Measurement ID (optional).
 3. Every push to `main` redeploys automatically.
 
