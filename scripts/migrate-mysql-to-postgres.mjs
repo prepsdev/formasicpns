@@ -5,8 +5,11 @@ import { readFile } from "node:fs/promises";
 import mysql from "mysql2/promise";
 import postgres from "postgres";
 
-const target = process.env.DATABASE_URL;
-if (!target) throw new Error("Set DATABASE_URL to the target PostgreSQL connection string.");
+const raw = process.env.DATABASE_URL || process.env.POSTGRES_URL_NON_POOLING || process.env.POSTGRES_URL;
+if (!raw) throw new Error("Set DATABASE_URL to the target PostgreSQL connection string.");
+const targetUrl = new URL(raw);
+targetUrl.searchParams.delete("supa");
+const target = targetUrl.toString();
 
 const my = await mysql.createConnection({
   host: process.env.MYSQL_HOST ?? "127.0.0.1",
